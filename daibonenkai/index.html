@@ -112,6 +112,13 @@ h2 {
   padding: 20px 22px;
 }
 .plan p { margin: 0 0 10px; }
+.menu h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; color: var(--purple); letter-spacing: 0.1em; }
+.menu h3:first-of-type { margin-top: 8px; }
+.menu h3 span { display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 999px; background: var(--purple); color: #fff; font-size: 12px; letter-spacing: 0.04em; vertical-align: 2px; }
+.ticket-img { display: block; width: 100%; height: auto; margin: 4px 0 14px; border: 2px solid var(--ink); border-radius: 10px; }
+.plan ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: flow; display: grid; gap: 8px; }
+.plan ol.flow li { counter-increment: flow; position: relative; padding-left: 2.2em; }
+.plan ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 0.15em; width: 1.6em; height: 1.6em; transform: none; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 0.9em; display: grid; place-items: center; }
 .plan ul {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 20px;
@@ -158,13 +165,15 @@ a { color: var(--purple); font-weight: 700; text-underline-offset: 4px; }
 .rsv .field.wide { grid-column: 1 / -1; }
 .rsv label { font-weight: 700; font-size: 15px; }
 .rsv label small { font-weight: 400; color: var(--ink-soft); }
-.rsv input, .rsv textarea {
+.rsv input, .rsv textarea, .rsv select {
   font: inherit; line-height: 1.5; color: var(--ink); background: var(--field);
   border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px;
   width: 100%; box-sizing: border-box;
 }
 .rsv textarea { resize: vertical; min-height: 4.5em; }
-.rsv input:focus-visible, .rsv textarea:focus-visible, .rsv button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.rsv select { appearance: auto; min-height: 44px; }
+@media (max-width: 420px) { .rsv form { grid-template-columns: 1fr; } }
+.rsv input:focus-visible, .rsv textarea:focus-visible, .rsv select:focus-visible, .rsv button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
 .rsv .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
 .rsv button {
   font: inherit; font-weight: 700; line-height: 1.4; cursor: pointer;
@@ -207,6 +216,16 @@ a { color: var(--purple); font-weight: 700; text-underline-offset: 4px; }
 .beers li:nth-child(4) .kanji { background: var(--yellow); color: var(--ink); }
 .beers b { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: 0.06em; }
 .beers span { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.beers.six { grid-template-columns: repeat(3, 1fr); }
+.beers.six li { justify-content: center; min-height: 86px; }
+.beers.six b { font-size: 18px; }
+@media (max-width: 640px) { .beers.six { grid-template-columns: repeat(2, 1fr); } }
+.tap { margin-top: 18px; padding: 16px 18px; border: 2.5px solid var(--purple); border-radius: 16px; background: var(--field); }
+.tap h3 { margin: 0 0 6px; color: var(--purple); font-size: 19px; font-weight: 700; letter-spacing: 0.08em; }
+.tap p { margin: 0; }
+.tap-list { list-style: none; margin: 10px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tap-list li { padding: 3px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.06em; }
+.tap .tap-note { margin-top: 6px; font-size: 14px; font-weight: 700; }
 .cook {
   display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center;
   background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 18px;
@@ -364,12 +383,88 @@ button:active:not(:disabled) { transform: scale(0.92); }
   </header>
 
   <dl class="facts">
-    <div><dt>時間</dt><dd>◯◯:◯◯ 〜 ◯◯:◯◯<small>調整中</small></dd></div>
-    <div><dt>会費</dt><dd>お一人さま ◯,◯◯◯円<small>調整中</small></dd></div>
+    <div><dt>時間</dt><dd>18:00 〜</dd></div>
+    <div><dt>お会計</dt><dd>オーダー制<small>500円の金券で</small></dd></div>
     <div><dt>会場</dt><dd>ハートンツリー<small>鶴居村字雪裡496-4</small></dd></div>
   </dl>
 
-  <p class="lead"><span>12月25日（金）の一夜かぎり。</span><br><span>ハートンツリーとKnotが一緒にひらく、</span><span>鶴居村の忘年会です。</span><br><span>料理は、Knot店長の福西さんと一緒に作ります。</span><br><span>くわしい内容は、決まり次第お知らせします。</span></p>
+  <p class="lead"><span>12月25日（金）の一夜かぎり。</span><br><span>ハートンツリーとKnotが一緒にひらく、</span><span>鶴居村の忘年会です。</span><br><span>料理は、Knot店長の福西さんと一緒に作ります。</span><br><span>この日だけの「居酒屋ハートンツリー」。</span><span>好きなものを、好きなときに。</span></p>
+
+  <section class="plan" id="ticket">
+    <h2>お会計は、500円の金券で</h2>
+    <p>料理も飲みものも、好きなものを選んでもらうオーダー制です。受付で金券をお求めのうえ、券と引き換えにお受け取りください。Knotのビールは、ビールの置き場で現金でどうぞ。</p>
+    <img class="ticket-img" src="ticket.jpg" width="1200" height="569" alt="500円の金券の見本。ジョッキとピザで乾杯する人たち、タンチョウとキツネの絵の中に「500円 金券」。右に「鶴居村 大忘年会 2026.12.25 FRI」">
+    <ul>
+      <li>金券は1枚500円、6枚つづり（3,000円）</li>
+      <li>ごいっしょの方と分けて使えます</li>
+      <li>料理と飲みものに使えます</li>
+      <li>Knotのビールだけは現金（1杯600円、または飲み放題4,000円）</li>
+      <li>12月25日 当日かぎり有効</li>
+    </ul>
+  </section>
+
+  <section class="plan" id="flow">
+    <h2>当日の流れ</h2>
+    <p>屋台のように、料理と飲みものを置き場まで取りに来てもらう形です。</p>
+    <ol class="flow">
+      <li>受付で金券（6枚つづり 3,000円）をお求めください</li>
+      <li>お好きな席へどうぞ</li>
+      <li>料理と飲みものは、置き場で券と引き換えにお渡しします</li>
+      <li>Knotのビールは、ビールの置き場で現金で（1杯600円、または飲み放題4,000円）</li>
+      <li>料理は時間を決めて、できたてをいっぺんに出します</li>
+    </ol>
+  </section>
+
+  <section class="plan menu" id="menu">
+    <h2>おしながき（予定）</h2>
+    <p>仕入れの都合で変わることがあります。値段は当日のおしながきでご案内します。<br>時間は、出しはじめる目安です。なくなり次第おわりになります。</p>
+    <h3>おつまみ<span>18:00から</span></h3>
+    <ul>
+      <li>ホエーパン（食べ放題）</li>
+      <li>きゅーぴー（きゅうりピーマン旨塩だれ）</li>
+      <li>白糠タコと鶴居トマトのジェノベーゼ</li>
+      <li>カルパッチョ（タプナードソース）</li>
+      <li>ポテサラ（スモーク玉子）</li>
+      <li>漬物（芋床漬け）</li>
+      <li>にら豆腐</li>
+      <li>出汁巻き玉子（19:30ごろから）</li>
+      <li>よだれ鶏</li>
+      <li>サラダ</li>
+    </ul>
+    <h3>揚げ物<span>18:15ごろから</span></h3>
+    <ul>
+      <li>鳥から揚げ</li>
+      <li>里芋唐揚げ</li>
+      <li>エビとアボカドマヨ</li>
+    </ul>
+    <h3>あったかい煮物</h3>
+    <ul>
+      <li>羊もつ煮込み（塩味・18:00から）</li>
+      <li>痛風グラタン（白子・かき・タラ・あん肝・20:00ごろから）</li>
+    </ul>
+    <h3>炒め物<span>19:30ごろから</span></h3>
+    <ul>
+      <li>牡蠣とちぢみほうれん草のバター炒め</li>
+      <li>せせりとキノコ炒め（バルサミコソース）</li>
+      <li>赤ウインナーのカリーブルスト</li>
+    </ul>
+    <h3>メイン<span>19:00から</span></h3>
+    <ul>
+      <li>ローストポーク</li>
+      <li>鹿肉</li>
+    </ul>
+    <h3>石窯ピザ<span>18:45ごろ・20:00ごろ</span></h3>
+    <ul>
+      <li>自家製ベーコンと鶴居トマトのピザ</li>
+      <li>Mixピザ</li>
+      <li>チャプチェピザ</li>
+    </ul>
+    <h3>飲みもの</h3>
+    <ul>
+      <li>Knotのクラフトビール（入れ替わりで6種類・現金 1杯600円、または飲み放題4,000円）</li>
+      <li>ソフトドリンクやほかのお酒は、ハートンツリーから</li>
+    </ul>
+  </section>
 
   <section class="plan">
     <h2>ハートンツリーの通常の忘年会プラン</h2>
@@ -387,14 +482,20 @@ button:active:not(:disabled) { transform: scale(0.92); }
     <img class="knot-logo" src="knot-logo.svg" width="220" height="118" alt="Brasserie Knot">
     <h2>一緒にひらくのは、Knot<span class="knot-kana">Brasserie Knot（ブラッスリー・ノット）</span></h2>
     <p>同じ鶴居村にある、クラフトビールの醸造所です。2022年、植竹大海さんが廃校になった茂雪裡（もせつり）小学校の体育館を醸造所に変えて始めました。合言葉は「クラフトビールをブームから文化へ」。</p>
-    <p>定番は「花鳥風月」にちなんだ4種類です。</p>
-    <ul class="beers">
-      <li><span class="kanji" aria-hidden="true">花</span><b>FLOWER</b><span>フルーティーな香りの看板ビール</span></li>
-      <li><span class="kanji" aria-hidden="true">鳥</span><b>BIRD</b><span>軽やかなペールエール</span></li>
-      <li><span class="kanji" aria-hidden="true">風</span><b>WIND</b><span>キリッとドライなIPA</span></li>
-      <li><span class="kanji" aria-hidden="true">月</span><b>MOON</b><span>トロピカルな香りのダブルIPA</span></li>
+    <p>この日は、Knotのビールを樽から注ぎます。樽が入れ替わりながら、ぜんぶで6種類です。</p>
+    <ul class="beers six">
+      <li><b>BIRD</b><span>軽やかなペールエール</span></li>
+      <li><b>MOON</b><span>トロピカルな香りのダブルIPA</span></li>
+      <li><b>DOTO</b><span>道東でしか飲めないベルジャンIPA</span></li>
+      <li><b>RIVER</b><span>釧路川の名をもらった、のどごしのいいセゾン</span></li>
+      <li><b>MOSETSURI</b><span>醸造所のある茂雪裡の名のサマーエール</span></li>
+      <li><b>YAMASACHI</b><span>鶴居村のブドウ「山幸」を使ったビール</span></li>
     </ul>
-    <p>ほかに、道東でしか飲めないベルジャンIPA「DOTO」や、鶴居村のブドウ「山幸」を使った秋のビールもあります。</p>
+    <div class="tap">
+      <h3>飲み放題 4,000円、または1杯 600円</h3>
+      <p>1杯600円は、鶴居村のイベントでのいつもの値段です。</p>
+      <p class="tap-note">ビールだけは金券ではなく、ビールの置き場で現金でお願いします。</p>
+    </div>
     <div class="cook">
       <span class="badge" aria-hidden="true">一緒に<br>作る</span>
       <h3>当日の料理は、Knot店長の福西さんと</h3>
@@ -404,10 +505,18 @@ button:active:not(:disabled) { transform: scale(0.92); }
   </section>
 
 
+  <section class="rsv" id="reserve">
+    <h2>予約フォーム</h2>
+    <p class="rsv-note">お名前・人数・来る時間などを入れて送ってください。送ったあと、お店からご連絡します。</p>
+    <div class="actions" style="display:flex;justify-content:center">
+      <a class="book-line" href="https://docs.google.com/forms/d/e/1FAIpQLSck1mXqiWYDdDFdj53gWq71qrP5R66npanoRmXf6RfjztP96A/viewform" target="_blank" rel="noopener">予約フォームをひらく</a>
+    </div>
+  </section>
+
   <section class="contact" id="booking">
     <h2>12/25 大忘年会のご予約</h2>
-    <p class="book-note">お電話か公式LINEで「12/25の大忘年会」とお伝えください。</p>
-    <a class="book-line" href="https://page.line.me/176recll" target="_blank" rel="noopener">公式LINEで予約する</a>
+    <p class="book-note">上のフォームのほか、お電話や公式LINEでも「12/25の大忘年会」とお伝えください。</p>
+    <a class="book-line" href="https://page.line.me/176recll" target="_blank" rel="noopener">公式LINEをひらく</a>
     <p class="book-or">お電話はこちら</p>
     <div class="tel-row">
       <span class="tel" id="tel">0154-64-2542</span>
@@ -496,7 +605,7 @@ button:active:not(:disabled) { transform: scale(0.92); }
     if (on) clink();
   });
   document.addEventListener('pointerdown', function (e) {
-    if (!e.target.closest || e.target.closest('input, textarea, label, #sound')) return;
+    if (!e.target.closest || e.target.closest('input, textarea, select, label, #sound')) return;
     clink(!!e.target.closest('.hero, .date'));
   });
 })();
@@ -593,7 +702,7 @@ button:active:not(:disabled) { transform: scale(0.92); }
 
   // タップ・クリックでピザが弾ける（入力欄は除く）
   document.addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('input, textarea, label, #sound')) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, label, #sound')) return;
     var big = e.target.closest && e.target.closest('.hero, .date');
     burst(e.clientX, e.clientY, big ? 18 : 10);
   });
@@ -619,6 +728,5 @@ button:active:not(:disabled) { transform: scale(0.92); }
 })();
 
 </script>
-
 </body>
 </html>
